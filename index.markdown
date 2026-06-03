@@ -10,6 +10,16 @@ title: Home
     <h2 style="text-align: center; font-size: 40px;"> My Work</h2>
 
     <div class="MyWorks">
+    <a href="https://physics.ethanhoffman.me/">
+        <div class="work"> 
+            <img src="images\doubPend.jpg" alt="Double Pendulum">
+            <div class="description">
+                <h2>Chaos Theory Simulator</h2>
+                <p>A double pendulum simulation built for AP Physics C</p>
+            </div>
+        </div>
+    </a>
+
     <a href="photography.html">
         <div class="work"> 
             <img src="images\photography\img_3625.jpg" alt="Photography Portfolio">

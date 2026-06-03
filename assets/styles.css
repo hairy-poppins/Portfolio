@@ -615,3 +615,21 @@ a:hover {
         background: linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.3));
     }
 }
+
+.cornell {
+    display: inline-block;
+    transition: color 0.3s ease, transform 0.3s ease;
+    cursor: default;
+}
+
+.cornell:hover {
+    color: #B31B1B; /* Cornell Red */
+    transform: translateY(-1px);
+    cursor: url('/assets/bear.cur'), auto;
+}
+
+.resume-link {
+    font-size: 1.25rem;
+    font-weight: 700;
+    
+}
