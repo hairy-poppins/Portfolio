@@ -18,21 +18,25 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 
-title: Ethan Hoffman Portfolio
+title: Ethan Hoffman
 email: ethanhoffman19@gmail.com
 description: >- # this means to ignore newlines until "baseurl:"
-  Write an awesome description for your new site here. You can edit this
-  line in _config.yml. It will appear in your document head meta (for
-  Google search results) and in your feed.xml site description.
+  Portfolio of Ethan Hoffman — a Computer Science and Math student at
+  Cornell University interested in software engineering, machine learning,
+  and quantitative finance. Based in Ithaca, NY, from Southington, CT.
 baseurl: "" # the subpath of your site, e.g. /blog
-url: "http://ethanhoffman.me" # the base hostname & protocol for your site, e.g. http://example.com
-twitter_username: jekyllrb
-github_username:  jekyll
+url: "http://ethanhoffman.me"
+email: ejh277@cornell.edu
+
+github_username:  hairy-poppins
+linkedin_username: ethanhoffman19
 
 # Build settings
 theme: minima
 plugins:
   - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
 
 # Exclude from processing.
 # The following items will not be processed, by default.
