@@ -15,13 +15,16 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2363E6BE' d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z'/%3E%3Cpath fill='%2363E6BE' d='M12 6c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z'/%3E%3C/svg%3E"/>
 </head>
 <body>
+    <div class="cursor-haze" aria-hidden="true"></div>
     <section class="Left">
         <section class="bio">
-            <img class="profile-headshot" src="{{ '/assets/headshot.jpeg' | relative_url }}" alt="Ethan Hoffman">
+            <div class="profile-headshot-wrap">
+                <img class="profile-headshot" src="{{ '/assets/headshot.jpeg' | relative_url }}" alt="Ethan Hoffman">
+            </div>
             <a href="/" class="name-link" aria-label="Ethan Hoffman home"><h1>Ethan Hoffman</h1></a>
-            <p class="role">Computer Science &amp; Mathematics <span>at Cornell</span></p>
-            <p class="sidebar-about">I’m interested in software engineering, machine learning, quantitative finance, and building practical tools.</p>
-            <p class="sidebar-about">Outside the classroom: running, photography, cooking, and small projects.</p>
+            <p class="role">Computer Science <span>@ Cornell</span></p>
+            <p class="sidebar-about">I’m interested in software engineering, machine learning and building practical tools.</p>
+            <p class="sidebar-about">Outside the classroom, you can find me running, taking photos, cooking or making coffee.</p>
 
 
             <a href="/assets/resume.pdf" target="_blank" rel="noopener" class="resume-link">
@@ -51,6 +54,34 @@
     <section class="Right">
         {{ content }}
     </section>
+
+    <script>
+        (() => {
+            if (window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+            const haze = document.querySelector('.cursor-haze');
+            if (!haze) return;
+
+            let targetX = window.innerWidth / 2;
+            let targetY = window.innerHeight / 2;
+            let currentX = targetX;
+            let currentY = targetY;
+
+            window.addEventListener('pointermove', (event) => {
+                targetX = event.clientX;
+                targetY = event.clientY;
+            }, { passive: true });
+
+            const animate = () => {
+                currentX += (targetX - currentX) * 0.12;
+                currentY += (targetY - currentY) * 0.12;
+                haze.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
+                requestAnimationFrame(animate);
+            };
+
+            animate();
+        })();
+    </script>
 
     {% if page.admin %}
     <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>

@@ -16,6 +16,7 @@ html {
 }
 
 body {
+  position: relative;
   min-height: 100vh;
   margin: 0;
   display: grid;
@@ -27,6 +28,26 @@ body {
     radial-gradient(circle at 12% 8%, rgba(99, 230, 190, 0.06), transparent 22rem),
     var(--navy);
   color: var(--text);
+}
+
+.cursor-haze {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  background: rgba(99, 230, 191, 0.07);
+  filter: blur(90px);
+  will-change: transform;
+}
+
+.Left,
+.Right {
+  position: relative;
+  z-index: 1;
 }
 
 p {
@@ -52,16 +73,23 @@ a:hover { color: #a2f3da; }
   padding: 8px 0 4px;
 }
 
-.profile-headshot {
-  display: block;
+.profile-headshot-wrap {
   width: 132px;
   height: 132px;
   margin-bottom: 20px;
+  overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 50%;
-  object-fit: cover;
-  object-position: center 18%;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+}
+
+.profile-headshot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 40% 20%;
+  transform: scale(1.6);
 }
 
 .bio h1 {
@@ -308,6 +336,10 @@ a:hover { color: #a2f3da; }
 .button-secondary:visited { color: var(--text); }
 .button-secondary:hover { border-color: var(--accent); }
 
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-haze { display: none; }
+}
+
 @media (max-width: 992px) {
   body {
     display: flex;
@@ -325,7 +357,7 @@ a:hover { color: #a2f3da; }
     margin-bottom: 64px;
   }
   .bio h1 { font-size: 42px; }
-  .profile-headshot { width: 112px; height: 112px; }
+  .profile-headshot-wrap { width: 112px; height: 112px; }
   .main-nav { margin: 20px 0 16px; }
   .Right {
     order: 1;
